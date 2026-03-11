@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bus Ticket Booking System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Top navigation -->
+    <header class="nav">
+      <div class="nav-brand">BusBooking</div>
+      <nav class="nav-links">
+        <button data-view="home" class="nav-link active">Home</button>
+        <button data-view="book" class="nav-link">Book Ticket</button>
+        <button data-view="bookings" class="nav-link">My Bookings</button>
+        <button data-view="contact" class="nav-link">Contact</button>
+      </nav>
+      <div class="nav-auth">
+        <span id="currentUserName" class="nav-user"></span>
+        <button id="loginBtn" class="btn ghost small">Login</button>
+        <button id="logoutBtn" class="btn ghost small hidden">Logout</button>
+      </div>
+    </header>
+
+    <!-- Main content wrapper -->
+    <main class="app">
+      <!-- HOME / HERO -->
+      <section id="view-home" class="view active">
+        <div class="hero">
+          <div class="hero-text">
+            <h1>Book Your Next Bus Journey Effortlessly</h1>
+            <p>
+              Search routes, choose your bus, select seats, and confirm your ticket in a
+              few simple steps.
+            </p>
+            <form id="heroSearchForm" class="search-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="heroFrom">From City</label>
+                  <select id="heroFrom" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="heroTo">To City</label>
+                  <select id="heroTo" required></select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="heroDate">Travel Date</label>
+                  <input id="heroDate" type="date" required />
+                </div>
+                <div class="form-group">
+                  <label for="heroPassengers">Passengers</label>
+                  <input
+                    id="heroPassengers"
+                    type="number"
+                    min="1"
+                    max="10"
+                    value="1"
+                    required
+                  />
+                </div>
+              </div>
+              <button type="submit" class="btn primary full-width">
+                Search Buses
+              </button>
+            </form>
+          </div>
+          <div class="hero-illustration">
+            <div class="bus-graphic">
+              <div class="bus-body">
+                <div class="bus-window-row">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="bus-door"></div>
+              </div>
+              <div class="bus-wheels">
+                <span></span><span></span>
+              </div>
+            </div>
+            <p class="hero-caption">Real-time routes • Secure booking • Modern experience</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOOK TICKET FLOW -->
+      <section id="view-book" class="view">
+        <h2>Book Your Ticket</h2>
+
+        <!-- Step 1: Search -->
+        <section class="card">
+          <h3>1. Search Buses</h3>
+          <form id="searchForm" class="search-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fromCity">From City</label>
+                <select id="fromCity" required></select>
+              </div>
+              <div class="form-group">
+                <label for="toCity">To City</label>
+                <select id="toCity" required></select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="travelDate">Travel Date</label>
+                <input id="travelDate" type="date" required />
+              </div>
+              <div class="form-group">
+                <label for="numPassengers">Passengers</label>
+                <input
+                  id="numPassengers"
+                  type="number"
+                  min="1"
+                  max="10"
+                  value="1"
+                  required
+                />
+              </div>
+            </div>
+            <button type="submit" class="btn primary full-width">Search</button>
+          </form>
+        </section>
+
+        <!-- Step 2: Bus results -->
+        <section class="card">
+          <div class="section-header">
+            <h3>2. Select Bus</h3>
+            <p id="busResultsInfo" class="muted">
+              Search for a route to see available buses.
+            </p>
+          </div>
+          <div id="busResults" class="bus-list"></div>
+        </section>
+
+        <!-- Step 3: Seat selection -->
+        <section class="card" id="seatSection">
+          <div class="section-header">
+            <h3>3. Choose Seats</h3>
+            <p id="seatInfo" class="muted"></p>
+          </div>
+          <div class="seat-legend">
+            <span><span class="seat sample available"></span> Available</span>
+            <span><span class="seat sample selected"></span> Selected</span>
+            <span><span class="seat sample booked"></span> Booked</span>
+          </div>
+          <div id="seatGrid" class="seat-grid"></div>
+          <div class="seat-footer">
+            <span>Selected: <strong id="selectedSeatsLabel">None</strong></span>
+            <span>Total: <strong id="selectedSeatsPrice">₹0</strong></span>
+          </div>
+        </section>
+
+        <!-- Step 4: Passenger details -->
+        <section class="card" id="passengerSection">
+          <h3>4. Passenger Details</h3>
+          <form id="passengerForm" class="simple-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="passengerName">Name</label>
+                <input id="passengerName" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="passengerAge">Age</label>
+                <input id="passengerAge" type="number" min="1" max="120" required />
+              </div>
+              <div class="form-group">
+                <label for="passengerGender">Gender</label>
+                <select id="passengerGender" required>
+                  <option value="">Select</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="passengerPhone">Phone</label>
+                <input id="passengerPhone" type="tel" required />
+              </div>
+              <div class="form-group">
+                <label for="passengerEmail">Email</label>
+                <input id="passengerEmail" type="email" required />
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Step 5: Payment -->
+        <section class="card" id="paymentSection">
+          <h3>5. Payment</h3>
+          <div id="paymentSummary" class="summary"></div>
+          <div class="payment-methods">
+            <label>
+              <input type="radio" name="paymentMethod" value="UPI" checked />
+              UPI
+            </label>
+            <label>
+              <input type="radio" name="paymentMethod" value="Card" />
+              Debit / Credit Card
+            </label>
+            <label>
+              <input type="radio" name="paymentMethod" value="NetBanking" />
+              Net Banking
+            </label>
+          </div>
+          <button id="confirmPaymentBtn" class="btn primary full-width">
+            Confirm Payment &amp; Book
+          </button>
+        </section>
+
+        <!-- Step 6: Confirmation -->
+        <section class="card" id="confirmationSection">
+          <h3>6. Booking Confirmation</h3>
+          <div id="confirmationContent" class="summary"></div>
+          <button id="downloadTicketBtn" class="btn ghost full-width">
+            Download Ticket (PDF)
+          </button>
+        </section>
+      </section>
+
+      <!-- MY BOOKINGS -->
+      <section id="view-bookings" class="view">
+        <h2>My Bookings</h2>
+        <p class="muted">
+          View all tickets booked with your account.
+        </p>
+        <div id="myBookingsList" class="booking-list"></div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="view-contact" class="view">
+        <h2>Contact</h2>
+        <p class="muted">
+          This is a demo project. In a real system, this section would show support phone
+          numbers, help center links, and FAQs.
+        </p>
+      </section>
+
+      <!-- AUTH MODAL -->
+      <div id="authModal" class="modal hidden">
+        <div class="modal-content">
+          <h3 id="authModalTitle">Login</h3>
+          <form id="authForm" class="simple-form">
+            <div class="form-group" id="authNameGroup">
+              <label for="authName">Name</label>
+              <input id="authName" type="text" />
+            </div>
+            <div class="form-group">
+              <label for="authEmail">Email</label>
+              <input id="authEmail" type="email" required />
+            </div>
+            <div class="form-group">
+              <label for="authPassword">Password</label>
+              <input id="authPassword" type="password" required />
+            </div>
+            <button type="submit" class="btn primary full-width" id="authSubmitBtn">
+              Login
+            </button>
+            <button type="button" class="btn ghost full-width" id="toggleAuthModeBtn">
+              Need an account? Register
+            </button>
+            <button type="button" class="modal-close" id="closeAuthModalBtn">
+              ×
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Demo Bus Ticket Booking • HTML, CSS, JavaScript, Node, MongoDB</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
